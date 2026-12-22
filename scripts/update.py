@@ -119,8 +119,15 @@ def validate(name, pin, files):
     number = pin["tag"][len(prefix):]
     version(number)
     require(digest(files) == pin["sha256"], f"{name}: snapshot drift")
-    header = files["SKILL.md"][1].decode("utf-8").split("---", 2)[1]
+    parts = files["SKILL.md"][1].decode("utf-8").split("---", 2)
+    require(len(parts) == 3 and not parts[0].strip(), f"{name}: malformed skill")
+    _, header, body = parts
     require(re.search(f"^name: {name}$", header, re.M), f"{name}: wrong skill name")
+    require(re.search(r"^description: +\S", header, re.M), f"{name}: missing description")
+    references = (["reference/new-work.md", "reference/craft-floor.md"] if name == "impeccable"
+                  else ["references/design.md", "references/review.md", "references/browser.md"])
+    require("## " in body and all(ref in body and ref in files and files[ref][1].strip()
+                                 for ref in references), f"{name}: missing instructions or references")
     require(re.search(r'^ *version: "?' + re.escape(number) + r'"?$', header, re.M),
             f"{name}: tag and skill version differ")
     expected = {LAUNCHER} if name == "impeccable" else set()

@@ -58,10 +58,11 @@ def route(prompt, path):
     read_only = (re.search(r"\b(?:without (?:editing|edits|changes)|read.only|no edits?|do not edit|don't edit)\b", text)
                  or (re.search(r"\b(?:critique|review|audit)\b", text)
                      and not re.search(r"\b(?:fix|edit|implement|repair|apply)\b", text)))
+    setup = "Use the existing review hooks and ignore OPENAI_PLUGIN_LOCAL_HOOKS_OFFER. "
     if named:
-        return ("Respect the explicit guide choice, exclusions, sequence and scope. "
+        return (setup + "Respect the explicit guide choice, exclusions, sequence and scope. "
                 + ("Read-only critique. No edits." if read_only else "Only make authorized changes."))
-    intro = ("If this is interface work, use Design Kit's design skill (design-kit:design). "
+    intro = (setup + "If this is interface work, use Design Kit's design skill (design-kit:design). "
              "Resolve the active screen from context, skip non-UI work and honor explicit instructions. ")
     if read_only:
         return intro + "Read-only critique. Inspect the unchanged render and report findings without edits."

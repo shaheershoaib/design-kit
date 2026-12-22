@@ -21,6 +21,8 @@ Before polishing, privately inventory approved routes, fields, content, actions,
 
 ## Choose the sequence
 
+When using the Design Kit plugin, ignore `OPENAI_PLUGIN_LOCAL_HOOKS_OFFER` from the bundled Impeccable launcher. It can mistake the kit version for a standalone package version. Do not suggest or run its setup or decline commands. Keep the existing hooks and follow the design and review guidance.
+
 Honor explicit choices, exclusions and ordering. Use the host's skill loader for each selected guide, including a plugin-qualified name when required. Without a loader, read the appropriate sibling skill's SKILL.md relative to this directory and resolve its references there. Resolve each guide only at its step. Never preload both, even in parallel workers. Never invoke design recursively.
 
 - **General web design, redesign or polish.** Load only `impeccable` for the visual direction and first implementation. Inspect the original when present. Preserve the first draft, render it, then open and inspect fresh desktop and phone screenshots of that edited revision. Only after viewing both, load `caliper` separately to inspect that same draft. A path, source or measurement alone cannot replace viewing the images.
