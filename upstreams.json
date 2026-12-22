@@ -7,8 +7,8 @@
   },
   "impeccable": {
     "repo": "pbakaus/impeccable",
-    "tag": "skill-v4.13.16",
-    "commit": "df119e726bdb4cb2d3a86a9c45b91eaaaabb5135",
-    "sha256": "9b6ade98ce1a88afd131d1b01923e6b827477ba4ef2639cce1dae2d5a4091bdd"
+    "tag": "skill-v4.13.20",
+    "commit": "d2467a4db581015a38ace64c73ed188ce4e1fd00",
+    "sha256": "c048f58e8e6602dfecec948be8180aacceacad4ea7dc3cbecfdd1e57f22f362c"
   }
 }

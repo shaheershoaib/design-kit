@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "design-kit",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Design an interface, review the rendered result and verify corrections across screen sizes.",
       "source": "./plugins/design-kit"
     }
