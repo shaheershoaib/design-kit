@@ -1,5 +1,6 @@
 """Check the packaged plugin and its pinned skills without executing upstream code."""
 import re
+import subprocess
 
 from update import MANIFESTS, PLUGIN, ROOT, check_pins, read_json, require, version
 
@@ -31,7 +32,9 @@ def check_metadata(root):
 
 def check_engine(scripts):
     launcher = (scripts / "impeccable").read_bytes()
-    require(launcher.startswith(b"#!/bin/sh\n") and b"engine-checksums.txt" in launcher,
+    require(launcher.startswith(b"#!/bin/sh\n") and all(token in launcher for token in (
+            b"engine-checksums.txt", b"sha256sum", b"run_engine()", b'run_engine "$cached"',
+            b'IMPECCABLE_SKILL_DIR', b'IMPECCABLE_BIN')),
             "Unexpected Impeccable launcher")
     engine = (scripts / "VERSION").read_text().strip()
     version(engine)
@@ -45,6 +48,21 @@ def check_engine(scripts):
         assets.add(asset)
     for platform in ("darwin-arm64", "darwin-x64", "linux-arm64", "linux-x64"):
         require(f"impeccable-{platform}" in assets, f"Missing checksum for {platform}")
+
+
+def check_syntax(root=ROOT):
+    """Parse the scripts as data in the read-only test job. Never invoke a bundled script."""
+    skills = root / PLUGIN / "skills"
+    for scripts in (skills / "caliper/scripts", skills / "impeccable/scripts"):
+        for path in sorted(scripts.iterdir()):
+            if path.name == "impeccable":
+                command = ["sh", "-n"]
+            elif path.suffix in (".js", ".cjs"):
+                command = ["node", "--check"]
+            else:
+                continue
+            result = subprocess.run(command, input=path.read_bytes(), capture_output=True, timeout=10)
+            require(result.returncode == 0, f"Invalid syntax in {path.relative_to(skills)}")
 
 
 def check(root=ROOT):

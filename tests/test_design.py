@@ -76,6 +76,8 @@ class Events(unittest.TestCase):
         self.prompt("Here is the dashboard")
         hint = self.prompt("make this look better")
         self.assertIn("design-kit:design", hint)
+        self.assertIn("ignore OPENAI_PLUGIN_LOCAL_HOOKS_OFFER", hint)
+        self.assertIn("ignore OPENAI_PLUGIN_LOCAL_HOOKS_OFFER", self.prompt("Use only Impeccable"))
         self.assertIn("Impeccable alone", hint)
         self.assertIn("edited desktop and phone", hint)
         self.assertIn("Caliper directly", self.prompt("Fix the table spacing"))

@@ -32,6 +32,8 @@ For a fixed version, download `design-kit.zip` and `SHA256SUMS` from the same [r
 
 **Workflow only** · Extract `design-skill.zip` and place its `design` folder under `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. This option adds no hooks. Install the two guides separately for the complete sequence. Both guides remain independently usable.
 
+The bundled Impeccable launcher can offer a separate hook installation using the kit's version number. Ignore that offer, including when invoking Impeccable directly. Design Kit already provides its own review hooks.
+
 ## What the review checks
 
 Read [the review procedure](plugins/design-kit/skills/design/references/review.md). The hooks suggest a route, detect common web writes and check local evidence before completion. A review needs fresh desktop and phone PNGs, a task and numeric observations. Confirmation requires a separate replay, even when the first result needed no correction. If rendering is blocked, the agent should report that limitation.
@@ -58,7 +60,7 @@ For removal, uninstall `design-kit` in the client and remove the `shaheer-design
 
 ## Maintainers
 
-Run these checks in a clean Git checkout. The release builder reads tracked files and their executable bits. The install check needs both CLIs and creates temporary profiles.
+Run these checks in a clean Git checkout with Python 3.9+, Node.js and a POSIX shell. The release builder reads tracked files and their executable bits. The install check needs both CLIs and creates temporary profiles.
 
 ```sh
 python3 -B scripts/update.py --verify-pins

@@ -147,3 +147,27 @@ class Updates(unittest.TestCase):
         (self.plugin / "skills/impeccable/scripts/impeccable").chmod(0o644)
         with self.assertRaisesRegex(ValueError, "snapshot drift"):
             check.check(self.root)
+
+    def test_rejects_hollow_guide(self):
+        files = self.offer("caliper")
+        header = files["SKILL.md"][1].split(b"---", 2)[1]
+        files["SKILL.md"] = (False, b"---" + header + b"---\n")
+        with self.assertRaisesRegex(ValueError, "instructions"):
+            update.refresh(self.root)
+
+    def test_rejects_stub_launcher(self):
+        scripts = self.plugin / "skills/impeccable/scripts"
+        (scripts / "impeccable").write_text("#!/bin/sh\n# engine-checksums.txt\nexit 1\n")
+        with self.assertRaisesRegex(ValueError, "launcher"):
+            check.check_engine(scripts)
+
+    def test_checks_script_syntax_without_executing(self):
+        check.check_syntax(self.root)
+        for key, bad in (("caliper/scripts/compare.cjs", "function broken( {"),
+                         ("impeccable/scripts/impeccable", "if then")):
+            with self.subTest(key=key):
+                path = self.plugin / "skills" / key
+                path.write_text(bad)
+                with self.assertRaisesRegex(ValueError, "syntax"):
+                    check.check_syntax(self.root)
+                shutil.copyfile(update.ROOT / update.PLUGIN / "skills" / key, path)
