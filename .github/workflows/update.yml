@@ -1,0 +1,54 @@
+name: Update Design Kit
+on:
+  schedule:
+    - cron: '37 8 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: design-kit-release
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: github.repository == 'shaheershoaib/design-kit' && github.ref == 'refs/heads/main' && vars.DESIGN_KIT_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      tree: ${{ steps.build.outputs.tree }}
+      checksum: ${{ steps.build.outputs.checksum }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Resolve stable tags and stage compatible updates
+        run: python3 -B scripts/update.py
+      - name: Compare both snapshots with the pinned GitHub trees
+        run: python3 -B scripts/update.py --verify-pins
+      - name: Check the plugin, attribution, lifecycle and updater
+        run: |
+          python3 -B scripts/check.py
+          python3 -B -m unittest discover -s tests -v
+      - name: Record the tested tree and both archive hashes
+        id: build
+        run: python3 -B scripts/release.py --candidate
+
+  publish:
+    needs: test
+    if: github.repository == 'shaheershoaib/design-kit' && github.ref == 'refs/heads/main' && vars.DESIGN_KIT_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Reconstruct the candidate without running upstream code
+        run: python3 -B scripts/update.py
+      - name: Publish only if the tree and both archives match
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTED_TREE: ${{ needs.test.outputs.tree }}
+          TESTED_HASH: ${{ needs.test.outputs.checksum }}
+        run: python3 -B scripts/release.py --publish

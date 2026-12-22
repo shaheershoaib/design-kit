@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design"
+  short_description: "Design and review a working interface in the browser"
+  default_prompt: "Use $design to improve this interface and verify the result."

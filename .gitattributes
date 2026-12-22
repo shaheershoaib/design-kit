@@ -1,0 +1,4 @@
+* text=auto eol=lf
+plugins/design-kit/skills/impeccable/** -text
+plugins/design-kit/skills/caliper/** -text
+plugins/design-kit/third-party/** -text

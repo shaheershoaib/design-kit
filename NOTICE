@@ -1,0 +1,41 @@
+Design Kit
+Copyright 2026 Shaheer Shoaib (https://github.com/shaheershoaib)
+
+The Design skill, workflow, integration code, tests and packaging are
+distributed under the Apache License, Version 2.0. See LICENSE.
+
+The plugin bundles the following independent works. Paths below are
+relative to the plugin directory (plugins/design-kit in the repository).
+See upstreams.json in the corresponding Design Kit source release for
+the pinned Impeccable and Caliper revisions.
+
+Impeccable by Paul Bakaus and contributors
+https://github.com/pbakaus/impeccable
+See skills/impeccable/LICENSE and skills/impeccable/NOTICE.md.
+
+Caliper by Shaheer Shoaib
+https://github.com/shaheershoaib/caliper
+See skills/caliper/LICENSE and skills/caliper/NOTICE.
+
+Platform Design Skills by ehmo
+https://github.com/ehmo/platform-design-skills
+Impeccable's skills/impeccable/reference/ios.md and
+skills/impeccable/reference/android.md draw on this work.
+See third-party/platform-design-skills/LICENSE for the MIT license.
+
+modern-screenshot by wxm
+https://github.com/qq15725/modern-screenshot
+Bundled as skills/impeccable/scripts/modern-screenshot.umd.js.
+See third-party/modern-screenshot/LICENSE for the MIT license.
+
+Some SVG paths in skills/impeccable/scripts/live-browser.js match
+icons in the following libraries. Their notices are included as a
+precaution.
+
+Feather by Cole Bemis
+https://github.com/feathericons/feather/tree/v4.29.2
+See third-party/feather/LICENSE for the MIT license.
+
+Lucide by Lucide Contributors, based on Feather
+https://github.com/lucide-icons/lucide/tree/0.378.0
+See third-party/lucide/LICENSE for the ISC license.
