@@ -1,0 +1,14 @@
+{
+  "caliper": {
+    "repo": "shaheershoaib/caliper",
+    "tag": "v2.0.0",
+    "commit": "6a229888940f00779faf2393d244a8f5e3a45dcf",
+    "sha256": "d0fe712ac6b8ad7213536a4e517769e509eb569edd583a742a9c79f43c519a0c"
+  },
+  "impeccable": {
+    "repo": "pbakaus/impeccable",
+    "tag": "skill-v4.13.16",
+    "commit": "df119e726bdb4cb2d3a86a9c45b91eaaaabb5135",
+    "sha256": "9b6ade98ce1a88afd131d1b01923e6b827477ba4ef2639cce1dae2d5a4091bdd"
+  }
+}

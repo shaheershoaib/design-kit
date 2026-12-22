@@ -1,0 +1,4 @@
+interface:
+  display_name: "Caliper"
+  short_description: "Critique and refine interfaces with browser evidence"
+  default_prompt: "Use $caliper to inspect this interface, improve what gets in the way, preserve its identity, and verify the result on desktop and phone."

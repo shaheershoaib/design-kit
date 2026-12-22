@@ -1,0 +1,14 @@
+{
+  "name": "shaheer-design",
+  "owner": {
+    "name": "Shaheer Shoaib"
+  },
+  "plugins": [
+    {
+      "name": "design-kit",
+      "version": "1.0.0",
+      "description": "Design an interface, review the rendered result and verify corrections across screen sizes.",
+      "source": "./plugins/design-kit"
+    }
+  ]
+}

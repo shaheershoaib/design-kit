@@ -1,0 +1,9 @@
+{
+  "name": "design-kit",
+  "version": "1.0.0",
+  "description": "Design an interface, review the rendered result and verify corrections across screen sizes.",
+  "author": {
+    "name": "Shaheer Shoaib"
+  },
+  "license": "Apache-2.0"
+}
